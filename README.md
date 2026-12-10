@@ -37,7 +37,7 @@
 
 ---
 
-## 💡 Tentang Project
+## Tentang Project
 
 **Sung!Polling** hadir untuk memangkas hambatan platform polling konvensional yang sering mewajibkan registrasi akun, memiliki antarmuka penuh distraksi (*cluttered UI*), atau membatasi fitur dasar di balik *paywall*. 
 
@@ -47,18 +47,18 @@ Dirancang menggunakan arsitektur **Single Page Application (SPA)** dan **RESTful
 
 ---
 
-## ✨ Fitur Utama
+## Fitur Utama
 
-- ⚡ **Pembuatan Polling Instan:** Buat pertanyaan dan opsi jawaban tanpa registrasi atau login akun.
-- 🔐 **Dashboard Pengelola via Secret Token:** Kontrol penuh untuk membuka/menutup sesi voting dan memantau statistik melalui tautan rahasia unik.
-- 🛡️ **Proteksi Double Voting Dua Lapis:** Kombinasi penanda `LocalStorage` di sisi browser dan `HttpOnly` *Anonymous Cookie* (`SHA-256` + *Unique Constraint* PostgreSQL) di sisi server tanpa menyimpan data pribadi.
-- 📊 **Visualisasi Statistik Real-Time:** Grafik batang persentase dan jumlah suara terbarui otomatis setiap 2 detik tanpa perlu *refresh* halaman.
-- 📋 **One-Click Copy & Kode Besar:** Tampilan kode akses 6 karakter berukuran besar yang ramah proyektor presentasi.
-- 📱 **Distraction-Free & Responsive UI:** Tampilan bersih tanpa elemen mengganggu, optimal di layar mobile (`360px`) maupun desktop (`1366px`).
+- **Pembuatan Polling Instan:** Buat pertanyaan dan opsi jawaban tanpa registrasi atau login akun.
+- **Dashboard Pengelola via Secret Token:** Kontrol penuh untuk membuka/menutup sesi voting dan memantau statistik melalui tautan rahasia unik.
+- **Proteksi Double Voting Dua Lapis:** Kombinasi penanda `LocalStorage` di sisi browser dan `HttpOnly` *Anonymous Cookie* (`SHA-256` + *Unique Constraint* PostgreSQL) di sisi server tanpa menyimpan data pribadi.
+- **Visualisasi Statistik Real-Time:** Grafik batang persentase dan jumlah suara terbarui otomatis setiap 2 detik tanpa perlu *refresh* halaman.
+- **One-Click Copy & Kode Besar:** Tampilan kode akses 6 karakter berukuran besar yang ramah proyektor presentasi.
+- **Distraction-Free & Responsive UI:** Tampilan bersih tanpa elemen mengganggu, optimal di layar mobile (`360px`) maupun desktop (`1366px`).
 
 ---
 
-## 🏗️ Arsitektur Sistem
+## Arsitektur Sistem
 
 ```text
 ┌──────────────────────────────────────────────┐
@@ -88,7 +88,7 @@ Dirancang menggunakan arsitektur **Single Page Application (SPA)** dan **RESTful
 ```
 
 <details>
-<summary>📂 <b>Klik untuk melihat Struktur Folder Project</b></summary>
+<summary><b>Klik untuk melihat Struktur Folder Project</b></summary>
 
 ```text
 sung-polling/
@@ -118,7 +118,7 @@ sung-polling/
 
 ---
 
-## 🔌 Kontrak REST API
+## Kontrak REST API
 
 | Method | Endpoint | Deskripsi | Status Sukses |
 | :--- | :--- | :--- | :---: |
@@ -131,7 +131,7 @@ sung-polling/
 
 ---
 
-## 🚀 Instalasi & Menjalankan Lokal
+## Instalasi & Menjalankan Lokal
 
 ### Prasyarat
 - **Node.js** v18+
@@ -169,14 +169,14 @@ Aplikasi dapat diakses melalui `http://localhost:5173`.
 
 ---
 
-## 👥 Tim Pengembang
+## Tim Pengembang
 
 Project Semester Mata Kuliah **Komputasi Berbasis Web (INF207)** — Program Studi Informatika, Fakultas Teknologi dan Desain, **Universitas Pembangunan Jaya (2026)**.
 
 | No | Nama Lengkap | NIM | Peran & Kontribusi Utama | GitHub |
 | :-: | :--- | :---: | :--- | :---: |
 | 1 | **Bayu Aji Dimas Prasetyo** | `2025071001` | Ketua Kelompok, Arsitektur DB PostgreSQL, Backend Express & Cookie Auth | [@bayu](https://github.com/) |
-| 2 | **Clive Richard** | `2025071036` | Frontend SPA React.js, Form Dinamis, LocalStorage & Grafik Real-Time | [@clive](https://github.com/) |
+| 2 | **Clive Richard** | `2025071036` | Frontend SPA React.js, Form Dinamis, LocalStorage & Grafik Real-Time | [@clive](https://github.com/Aochrom) |
 | 3 | **Raihan Ali Kharisma Sukarno** | `2025071012` | Dashboard Pengelola, Responsive CSS, API/UI Testing & Deployment | [@raihan](https://github.com/) |
 
 ---

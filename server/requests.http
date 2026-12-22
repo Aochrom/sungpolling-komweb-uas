@@ -1,0 +1,38 @@
+@baseUrl = http://localhost:5000/api
+@accessCode = REPLACE_WITH_ACCESS_CODE
+@secretToken = REPLACE_WITH_SECRET_TOKEN
+@optionId = REPLACE_WITH_OPTION_ID
+
+### Health Check
+GET {{baseUrl}}/health
+
+### Create Poll
+POST {{baseUrl}}/polls
+Content-Type: application/json
+
+{
+  "question": "Bahasa pemrograman favorit untuk backend?",
+  "options": ["Node.js", "Python", "Go", "Rust"]
+}
+
+### Get Poll by Access Code
+GET {{baseUrl}}/polls/{{accessCode}}
+
+### Submit Vote
+POST {{baseUrl}}/polls/{{accessCode}}/vote
+Content-Type: application/json
+
+{
+  "optionId": "{{optionId}}"
+}
+
+### Get Poll Manage Data
+GET {{baseUrl}}/manage/{{secretToken}}
+
+### Update Poll Status (Close / Reopen)
+PATCH {{baseUrl}}/manage/{{secretToken}}/status
+Content-Type: application/json
+
+{
+  "isOpen": false
+}

@@ -75,7 +75,13 @@ export default function VotePoll() {
   }
 
   if (!data && !error) return <div className="page narrow-page"><div className="loading-state"><span className="loader" /> CONNECTING TO POLL...</div></div>;
-  if (error && !data) return <div className="page narrow-page"><div className="error-panel"><span className="eyebrow">SIGNAL NOT FOUND / 404</span><h2>THIS POLL<br />DOESN'T EXIST.</h2><p>{error}</p><Link className="button button-primary" to="/">BACK HOME</Link></div></div>;
+  if (error && !data) {
+    const errorDetail =
+      error === 'Polling tidak ditemukan.'
+        ? 'Check the 6-character access code and try again.'
+        : error;
+    return <div className="page narrow-page"><div className="error-panel"><span className="eyebrow">SIGNAL NOT FOUND / 404</span><h2>THIS POLL<br />DOESN'T EXIST.</h2><p>{errorDetail}</p><Link className="button button-primary" to="/">BACK HOME</Link></div></div>;
+  }
 
   return (
     <div className="page narrow-page">

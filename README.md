@@ -177,7 +177,7 @@ Project Semester Mata Kuliah **Komputasi Berbasis Web (INF207)** — Program Stu
 | :-: | :--- | :---: | :--- | :---: |
 | 1 | **Bayu Aji Dimas Prasetyo** | `2025071001` | Ketua Kelompok, Arsitektur DB PostgreSQL, Backend Express & Cookie Auth | [@bayu](https://github.com/) |
 | 2 | **Clive Richard** | `2025071036` | Frontend SPA React.js, Form Dinamis, LocalStorage & Grafik Real-Time | [@clive](https://github.com/Aochrom) |
-| 3 | **Raihan Ali Kharisma Sukarno** | `2025071012` | Dashboard Pengelola, Responsive CSS, API/UI Testing & Deployment | [@raihan](https://github.com/) |
+| 3 | **Raihan Ali Kharisma Sukarno** | `2025071012` | Dashboard Pengelola, Responsive CSS, API/UI Testing & Deployment | [@raihan](https://github.com/RaihanAli70) |
 
 ---
 

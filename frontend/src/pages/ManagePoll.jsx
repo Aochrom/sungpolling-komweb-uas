@@ -68,7 +68,13 @@ export default function ManagePoll() {
     }
   }
 
-  if (error && !data) return <div className="page narrow-page"><div className="error-panel"><span className="eyebrow">ACCESS DENIED / 404</span><h2>MANAGE LINK<br />NOT FOUND.</h2><p>{error}</p><Link to="/" className="button button-primary">BACK HOME</Link></div></div>;
+  if (error && !data) {
+    const errorDetail =
+      error === 'Polling tidak ditemukan atau secret token tidak valid.'
+        ? 'Check your private manage link and try again.'
+        : error;
+    return <div className="page narrow-page"><div className="error-panel"><span className="eyebrow">ACCESS DENIED / 404</span><h2>MANAGE LINK<br />NOT FOUND.</h2><p>{errorDetail}</p><Link to="/" className="button button-primary">BACK HOME</Link></div></div>;
+  }
   if (!data) return <div className="page narrow-page"><div className="loading-state"><span className="loader" /> LOADING CONTROL ROOM...</div></div>;
 
   const totalVotes = options.reduce((sum, item) => sum + Number(item.voteCount ?? item.votes ?? item.vote_count ?? item.count ?? 0), 0);
@@ -82,7 +88,7 @@ export default function ManagePoll() {
       <div className="stats-grid">
         <div className="stat-card"><span className="mono">TOTAL RESPONSES</span><strong>{totalVotes}</strong><small>VOTES RECEIVED</small></div>
         <div className="stat-card"><span className="mono">ACCESS CODE</span><strong className="stat-code">{accessCode || '—'}</strong><button onClick={() => copy(accessCode)}><Copy size={13} /> {copied ? 'COPIED' : 'COPY CODE'}</button></div>
-        <div className="stat-card"><span className="mono">SESSION STATUS</span><strong className="stat-status">{isOpen ? 'OPEN' : 'CLOSED'}</strong><small>LIVE SESSION</small></div>
+        <div className="stat-card"><span className="mono">SESSION STATUS</span><strong className="stat-status">{isOpen ? 'OPEN' : 'CLOSED'}</strong><small>{isOpen ? 'LIVE SESSION' : 'PAUSED SESSION'}</small></div>
       </div>
       <div className="dashboard-grid">
         <section className="dashboard-panel">

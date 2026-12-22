@@ -323,7 +323,7 @@ export async function getPollManageBySecretToken(req, res, next) {
 export async function updatePollStatus(req, res, next) {
   try {
     const secretToken = req.params.secretToken?.trim();
-    const { is_open: isOpenSnake, isOpen: isOpenCamel } = req.body;
+    const { is_open: isOpenSnake, isOpen: isOpenCamel } = req.body || {};
     const isOpen =
       typeof isOpenCamel === 'boolean' ? isOpenCamel : isOpenSnake;
 

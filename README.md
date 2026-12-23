@@ -22,15 +22,16 @@
   <p align="center">
     <img src="https://img.shields.io/badge/Course-INF207_Komputasi_Berbasis_Web-blue?style=flat-square" alt="INF207" />
     <img src="https://img.shields.io/badge/Campus-Universitas_Pembangunan_Jaya-success?style=flat-square" alt="UPJ" />
-    <img src="https://img.shields.io/badge/Status-In_Development-yellow?style=flat-square" alt="Status" />
+    <img src="https://img.shields.io/badge/Status-Live_on_Vercel-brightgreen?style=flat-square" alt="Status" />
   </p>
 
   <p align="center">
-    <a href="#-fitur-utama">Fitur Utama</a> •
-    <a href="#-arsitektur-sistem">Arsitektur</a> •
-    <a href="#-kontrak-rest-api">API Docs</a> •
-    <a href="#-instalasi--menjalankan-lokal">Instalasi</a> •
-    <a href="#-tim-pengembang">Tim</a>
+    <a href="#live-demo">Live Demo</a> •
+    <a href="#instalasi--menjalankan-lokal">Instalasi</a> •
+    <a href="#fitur-utama">Fitur Utama</a> •
+    <a href="#arsitektur-sistem">Arsitektur</a> •
+    <a href="#kontrak-rest-api">API Docs</a> •
+    <a href="#tim-pengembang">Tim</a>
   </p>
 
 </div>
@@ -44,6 +45,54 @@
 Dirancang menggunakan arsitektur **Single Page Application (SPA)** dan **RESTful API**, siapa pun dapat membuat ruang polling dalam hitungan detik dan mengumpulkan suara audiens secara anonim, transparan, dan *real-time*.
 
 > *"Buat polling dalam < 30 detik, bagikan kode 6 digit, dan pantau suara masuk secara langsung tanpa alur login."*
+
+---
+
+## Live Demo
+
+**Sung!Polling** sudah di-deploy di Vercel dan dapat langsung digunakan tanpa perlu instalasi lokal:
+
+- **URL Aplikasi:** [https://sungpolling-komweb-uas.vercel.app](https://sungpolling-komweb-uas.vercel.app)
+
+> *Buat polling baru, bagikan kode akses 6 digit, atau kelola sesi melalui tautan rahasia langsung dari browser.*
+
+---
+
+## Instalasi & Menjalankan Lokal
+
+### Prasyarat
+- **Node.js** v18+
+- **PostgreSQL** v14+ (lokal atau *cloud* seperti Neon / Supabase)
+
+### 1. Clone Repository
+```bash
+git clone [https://github.com/USERNAME_KAMU/sung-polling.git](https://github.com/USERNAME_KAMU/sung-polling.git)
+cd sung-polling
+```
+
+### 2. Setup Database PostgreSQL
+Buat database baru (misal: `sung_polling`), lalu jalankan skema tabel:
+```bash
+psql -U postgres -d sung_polling -f server/schema.sql
+```
+
+### 3. Jalankan Backend (`server/`)
+```bash
+cd server
+npm install
+cp .env.example .env   # Sesuaikan DATABASE_URL & CLIENT_ORIGIN
+npm run dev
+```
+
+### 4. Jalankan Frontend (`frontend/`)
+Buka terminal baru, lalu jalankan:
+```bash
+cd frontend
+npm install
+cp .env.example .env   # Sesuaikan VITE_API_BASE_URL=http://localhost:5000/api
+npm run dev
+```
+Aplikasi dapat diakses melalui `http://localhost:5173`.
 
 ---
 
@@ -128,44 +177,6 @@ sung-polling/
 | `GET` | `/api/manage/:secretToken` | Mengambil data lengkap polling untuk halaman pengelola | `200` |
 | `PATCH` | `/api/manage/:secretToken/status` | Membuka atau menutup sesi voting (`{ "isOpen": boolean }`) | `200` |
 | `GET` | `/api/health` | Mengecek status kesehatan server API dan koneksi PostgreSQL | `200` |
-
----
-
-## Instalasi & Menjalankan Lokal
-
-### Prasyarat
-- **Node.js** v18+
-- **PostgreSQL** v14+ (lokal atau *cloud* seperti Neon / Supabase)
-
-### 1. Clone Repository
-```bash
-git clone https://github.com/USERNAME_KAMU/sung-polling.git
-cd sung-polling
-```
-
-### 2. Setup Database PostgreSQL
-Buat database baru (misal: `sung_polling`), lalu jalankan skema tabel:
-```bash
-psql -U postgres -d sung_polling -f server/schema.sql
-```
-
-### 3. Jalankan Backend (`server/`)
-```bash
-cd server
-npm install
-cp .env.example .env   # Sesuaikan DATABASE_URL & CLIENT_ORIGIN
-npm run dev
-```
-
-### 4. Jalankan Frontend (`frontend/`)
-Buka terminal baru, lalu jalankan:
-```bash
-cd frontend
-npm install
-cp .env.example .env   # Sesuaikan VITE_API_BASE_URL=http://localhost:5000/api
-npm run dev
-```
-Aplikasi dapat diakses melalui `http://localhost:5173`.
 
 ---
 

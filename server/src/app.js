@@ -9,14 +9,55 @@ import manageRoutes from './routes/manageRoutes.js';
 
 const app = express();
 
-const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const configuredOrigins = (process.env.CLIENT_ORIGIN || '')
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/$/, ''))
+  .filter(Boolean);
+
+const allowedOrigins = new Set(
+  configuredOrigins.length > 0
+    ? configuredOrigins
+    : process.env.NODE_ENV === 'production'
+      ? []
+      : ['http://localhost:5173']
+);
+
+function getRequestOrigin(req) {
+  const rawHost = req.headers['x-forwarded-host'] || req.headers.host;
+  if (!rawHost || typeof rawHost !== 'string') {
+    return null;
+  }
+  const host = rawHost.split(',')[0].trim();
+  const rawProto = req.headers['x-forwarded-proto'];
+  const proto =
+    typeof rawProto === 'string' && rawProto.trim()
+      ? rawProto.split(',')[0].trim()
+      : req.protocol || 'http';
+  return `${proto}://${host}`;
+}
+
+const baseCorsOptions = {
+  credentials: true,
+  methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
+  allowedHeaders: ['Content-Type', 'Authorization'],
+};
 
 app.use(
-  cors({
-    origin: clientOrigin,
-    credentials: true,
-    methods: ['GET', 'POST', 'PATCH', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+  cors((req, callback) => {
+    const rawOrigin = req.headers.origin;
+    if (!rawOrigin) {
+      return callback(null, { ...baseCorsOptions, origin: false });
+    }
+
+    const requestOrigin = rawOrigin.replace(/\/$/, '');
+    const isAllowed =
+      allowedOrigins.has(requestOrigin) ||
+      requestOrigin === getRequestOrigin(req);
+
+    return callback(null, {
+      ...baseCorsOptions,
+      origin: isAllowed ? rawOrigin : false,
+    });
   })
 );
 
